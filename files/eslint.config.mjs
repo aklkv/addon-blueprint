@@ -19,6 +19,7 @@ import prettier from 'eslint-config-prettier';
 import ember from 'eslint-plugin-ember/recommended';
 import importPlugin from 'eslint-plugin-import';
 import n from 'eslint-plugin-n';
+import qunit from 'eslint-plugin-qunit';
 import globals from 'globals';<% if (typescript) { %>
 import ts from 'typescript-eslint';<% } %>
 
@@ -91,10 +92,18 @@ export default defineConfig([
       'import/extensions': ['error', 'always', { ignorePackages: true }],
     },
   },
+  {
+    ...qunit.configs.recommended,
+    files: ['tests/**/*-test.{js,gjs<% if (typescript) { %>,ts,gts<% } %>}'],
+    plugins: {
+      qunit,
+    },
+  },
   /**
    * CJS node files
    */
   {
+    ...n.configs['flat/recommended-script'],
     files: ['**/*.cjs'],
     plugins: {
       n,
@@ -112,6 +121,7 @@ export default defineConfig([
    * ESM node files
    */
   {
+    ...n.configs['flat/recommended-module'],
     files: ['**/*.mjs'],
     plugins: {
       n,
